@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словообразование ОГЭ: Досуг и увлечения</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #9b59b6;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .instructions {
+            background-color: #f3e8ff;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-left: 5px solid #9b59b6;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .task-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .task-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #9b59b6;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .task-text {
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .input-field {
+            display: inline-block;
+            margin: 0 3px;
+        }
+        
+        .input-field input {
+            min-width: 120px;
+            padding: 8px 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 16px;
+            text-transform: uppercase;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        
+        /* Широкие поля для длинных слов */
+        .wide-input {
+            min-width: 150px !important;
+        }
+        
+        .input-field input:focus {
+            outline: none;
+            border-color: #9b59b6;
+        }
+        
+        .word-base {
+            font-weight: bold;
+            color: #9b59b6;
+        }
+        
+        .feedback {
+            margin-top: 8px;
+            font-size: 0.9em;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #e7f7ef;
+            color: #27ae60;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .incorrect {
+            background-color: #fdeded;
+            color: #e74c3c;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .check-button {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        
+        .check-button:hover {
+            background-color: #8e44ad;
+        }
+        
+        .restart-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .restart-button:hover {
+            background-color: #c0392b;
+        }
+        
+        .next-button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .next-button:hover {
+            background-color: #27ae60;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .results h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .score {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .correct-answers {
+            color: #27ae60;
+        }
+        
+        .incorrect-answers {
+            color: #e74c3c;
+        }
+        
+        .explanation {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .task-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-button {
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .nav-button.active {
+            background-color: #9b59b6;
+        }
+        
+        .nav-button.locked {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .input-field input {
+                min-width: 100px;
+            }
+            
+            .wide-input {
+                min-width: 120px !important;
+            }
+            
+            .task-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Словообразование ОГЭ: Досуг и увлечения</h1>
+        <p>Образуйте от слова в скобках однокоренное слово, чтобы оно грамматически и лексически соответствовало содержанию текста</p>
+    </div>
+    
+    <div class="instructions">
+        <h3>Инструкция:</h3>
+        <ul>
+            <li>Для каждого пропуска образуйте правильную форму слова, указанного в скобках</li>
+            <li>Все буквы должны быть заглавными (например: FAMOUS, USUALLY, RECENTLY)</li>
+            <li>Используйте суффиксы и приставки для образования нужной части речи</li>
+            <li>После ввода всех ответов нажмите кнопку "Проверить"</li>
+            <li>Правильные ответы будут выделены зеленым, неправильные - красным</li>
+            <li>Для неправильных ответов будет показано краткое объяснение</li>
+            <li>Переход к следующему заданию возможен только когда текущее выполнено без ошибок</li>
+        </ul>
+    </div>
+    
+    <div class="task-navigation">
+        <button class="nav-button active" onclick="showTask(1)" id="nav-1">Задание 1</button>
+        <button class="nav-button locked" onclick="showTask(2)" id="nav-2">Задание 2</button>
+        <button class="nav-button locked" onclick="showTask(3)" id="nav-3">Задание 3</button>
+        <button class="nav-button locked" onclick="showTask(4)" id="nav-4">Задание 4</button>
+        <button class="nav-button locked" onclick="showTask(5)" id="nav-5">Задание 5</button>
+    </div>
+    
+    <!-- Задание 1 -->
+    <div id="task-1" class="task-container">
+        <div class="task-number">Задание 1</div>
+        <div class="task-text">
+            <p>Most graffiti street artists are anonymous. However there are some artists who have become globally <span class="input-field"><input type="text" id="input-1-1" maxlength="15"></span>. Like the twin brothers from Brazil who call themselves Os Gemeos. <span class="word-base">(FAME)</span></p>
+            
+            <p>They paint everything from small images to huge, <span class="input-field"><input type="text" id="input-1-2" maxlength="15"></span> pictures of people on buildings. <span class="word-base">(COLOUR)</span></p>
+            
+            <p>Another celebrity among graffiti artists is Blek le Rat from Paris. He paints pictures of <span class="input-field"><input type="text" id="input-1-3" maxlength="15"></span> people. In this way he hopes to encourage residents to think <span class="input-field"><input type="text" id="input-1-4" maxlength="15"></span> about the problems of these people. <span class="word-base">(HOME, SERIOUS)</span></p>
+            
+            <p>Another well-known artist is Faith 47 from Cape Town. She paints big bright pictures of people and animals. The works of this <span class="input-field"><input type="text" id="input-1-5" maxlength="15"></span> can be found on pavements, empty factory buildings, and abandoned cars. <span class="word-base">(PAINT)</span></p>
+            
+            <p>It is <span class="input-field"><input type="text" id="input-1-6" maxlength="15"></span> to predict how street art will develop in the future but we can be sure that it is here to stay! <span class="word-base">(POSSIBLE)</span></p>
+            
+            <div id="feedback-1-1" class="feedback"></div>
+            <div id="feedback-1-2" class="feedback"></div>
+            <div id="feedback-1-3" class="feedback"></div>
+            <div id="feedback-1-4" class="feedback"></div>
+            <div id="feedback-1-5" class="feedback"></div>
+            <div id="feedback-1-6" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(1)" id="check-1">Проверить задание 1</button>
+            <button class="restart-button" onclick="restartTask(1)" id="restart-1">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(2)" id="next-1">Перейти к заданию 2</button>
+        </div>
+    </div>
+    
+    <!-- Задание 2 -->
+    <div id="task-2" class="task-container" style="display:none">
+        <div class="task-number">Задание 2</div>
+        <div class="task-text">
+            <p>Not everyone likes street art. <span class="input-field"><input type="text" id="input-2-1" maxlength="15"></span> nobody asks owners' permission before drawing graffiti on their houses. <span class="word-base">(USUAL)</span></p>
+            
+            <p>Sometimes the drawings may be <span class="input-field"><input type="text" id="input-2-2" maxlength="15"></span> and nice but sometimes messy and ugly. What is graffiti - a form of art or vandalism? <span class="word-base">(INTEREST)</span></p>
+            
+            <p>It depends on the drawing, I think. A friend of mine, John, is a street <span class="input-field"><input type="text" id="input-2-3" maxlength="15"></span>. He says that street art is a form of <span class="input-field"><input type="text" id="input-2-4" maxlength="20" class="wide-input"></span>. <span class="word-base">(ART, COMMUNICATE)</span></p>
+            
+            <p>A person can tell you nice or rude things, can't he? As for John, he is a really nice and <span class="input-field"><input type="text" id="input-2-5" maxlength="15"></span> person. <span class="word-base">(CREATE)</span></p>
+            
+            <p>He enjoys drawing <span class="input-field"><input type="text" id="input-2-6" maxlength="15"></span> characters from animated films. <span class="word-base">(VARY)</span></p>
+            
+            <p>When my neighbours saw his drawings, they asked him to paint some pictures on the wall of their house. Just to make it look brighter and more positive.</p>
+            
+            <div id="feedback-2-1" class="feedback"></div>
+            <div id="feedback-2-2" class="feedback"></div>
+            <div id="feedback-2-3" class="feedback"></div>
+            <div id="feedback-2-4" class="feedback"></div>
+            <div id="feedback-2-5" class="feedback"></div>
+            <div id="feedback-2-6" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(2)" id="check-2">Проверить задание 2</button>
+            <button class="restart-button" onclick="restartTask(2)" id="restart-2">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(3)" id="next-2">Перейти к заданию 3</button>
+        </div>
+    </div>
+    
+    <!-- Задание 3 -->
+    <div id="task-3" class="task-container" style="display:none">
+        <div class="task-number">Задание 3</div>
+        <div class="task-text">
+            <p>I'm not a child but I still like cartoons and animated films. <span class="input-field"><input type="text" id="input-3-1" maxlength="15"></span>, I enrolled in an animation course in our university. <span class="word-base">(RECENT)</span></p>
+            
+            <p>The <span class="input-field"><input type="text" id="input-3-2" maxlength="15"></span> of the course explained to us how animated films are made. <span class="word-base">(TEACH)</span></p>
+            
+            <p>Basically, animation is just a series of pictures with a character. Each picture is a little <span class="input-field"><input type="text" id="input-3-3" maxlength="15"></span>. <span class="word-base">(DIFFER)</span></p>
+            
+            <p>When you show the pictures really fast, it looks like they are moving. Some people say animation is not a serious thing. I strongly <span class="input-field"><input type="text" id="input-3-4" maxlength="15"></span>. <span class="word-base">(AGREE)</span></p>
+            
+            <p>Animated films may be <span class="input-field"><input type="text" id="input-3-5" maxlength="15"></span> but clever and useful to learn new skills. <span class="word-base">(FUN)</span></p>
+            
+            <p>I believe they can be used in many spheres, and most importantly of all in <span class="input-field"><input type="text" id="input-3-6" maxlength="15"></span>. <span class="word-base">(EDUCATE)</span></p>
+            
+            <div id="feedback-3-1" class="feedback"></div>
+            <div id="feedback-3-2" class="feedback"></div>
+            <div id="feedback-3-3" class="feedback"></div>
+            <div id="feedback-3-4" class="feedback"></div>
+            <div id="feedback-3-5" class="feedback"></div>
+            <div id="feedback-3-6" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(3)" id="check-3">Проверить задание 3</button>
+            <button class="restart-button" onclick="restartTask(3)" id="restart-3">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(4)" id="next-3">Перейти к заданию 4</button>
+        </div>
+    </div>
+    
+    <!-- Задание 4 -->
+    <div id="task-4" class="task-container" style="display:none">
+        <div class="task-number">Задание 4</div>
+        <div class="task-text">
+            <p>In 2005 the rock group The Rolling Stones released an album called 'A Bigger Bang'. Many critics chose it as their favourite. This isn't very <span class="input-field"><input type="text" id="input-4-1" maxlength="15"></span>, but just think, it's their 25th album, and the Rolling Stones have been on the stage for more than 40 years! <span class="word-base">(SURPRISE)</span></p>
+            
+            <p>The lead <span class="input-field"><input type="text" id="input-4-2" maxlength="15"></span>, Mick Jagger, the guitarist Keith Richards and the other musicians are over 60! <span class="word-base">(SING)</span></p>
+            
+            <p>And they are not losing their <span class="input-field"><input type="text" id="input-4-3" maxlength="15"></span>, even nowadays. <span class="word-base">(POPULAR)</span></p>
+            
+            <p>However, they are still much more <span class="input-field"><input type="text" id="input-4-4" maxlength="15"></span> for the songs they made in the 1960s and 70s. <span class="word-base">(FAME)</span></p>
+            
+            <p>But, you know what? Young people <span class="input-field"><input type="text" id="input-4-5" maxlength="15"></span> listen to the Rolling Stones with their fathers and granddads. <span class="word-base">(REGULAR)</span></p>
+            
+            <p>Isn't that <span class="input-field"><input type="text" id="input-4-6" maxlength="15"></span>? In all aspects, theirs has been a remarkable career. <span class="word-base">(IMPRESS)</span></p>
+            
+            <div id="feedback-4-1" class="feedback"></div>
+            <div id="feedback-4-2" class="feedback"></div>
+            <div id="feedback-4-3" class="feedback"></div>
+            <div id="feedback-4-4" class="feedback"></div>
+            <div id="feedback-4-5" class="feedback"></div>
+            <div id="feedback-4-6" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(4)" id="check-4">Проверить задание 4</button>
+            <button class="restart-button" onclick="restartTask(4)" id="restart-4">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="showTask(5)" id="next-4">Перейти к заданию 5</button>
+        </div>
+    </div>
+    
+    <!-- Задание 5 -->
+    <div id="task-5" class="task-container" style="display:none">
+        <div class="task-number">Задание 5</div>
+        <div class="task-text">
+            <p>They say that pop music is created by and for young people. It often happens this way. A young <span class="input-field"><input type="text" id="input-5-1" maxlength="15"></span> makes one or two good records at the start of their career. <span class="word-base">(SING)</span></p>
+            
+            <p>Every year, lots of new stars become <span class="input-field"><input type="text" id="input-5-2" maxlength="15"></span> but for a short time. <span class="word-base">(FAME)</span></p>
+            
+            <p>And just a year or two later they either <span class="input-field"><input type="text" id="input-5-3" maxlength="15"></span> or make less interesting records. <span class="word-base">(APPEAR)</span></p>
+            
+            <p>It is difficult to find musicians who could make great records for a long time. Lots of popular groups from the 1970s, for example, are still better known for the songs they made in their <span class="input-field"><input type="text" id="input-5-4" maxlength="15"></span> past than for their more recent recordings. <span class="word-base">(SUCCESS)</span></p>
+            
+            <p>Some performers leave the stage but don't lose their <span class="input-field"><input type="text" id="input-5-5" maxlength="15"></span>. <span class="word-base">(POPULAR)</span></p>
+            
+            <p>They continue to appear <span class="input-field"><input type="text" id="input-5-6" maxlength="15"></span> on TV as presenters, or in chat and reality shows. <span class="word-base">(REGULAR)</span></p>
+            
+            <div id="feedback-5-1" class="feedback"></div>
+            <div id="feedback-5-2" class="feedback"></div>
+            <div id="feedback-5-3" class="feedback"></div>
+            <div id="feedback-5-4" class="feedback"></div>
+            <div id="feedback-5-5" class="feedback"></div>
+            <div id="feedback-5-6" class="feedback"></div>
+            
+            <button class="check-button" onclick="checkTask(5)" id="check-5">Проверить задание 5</button>
+            <button class="restart-button" onclick="restartTask(5)" id="restart-5">Попробуй еще раз, дорогой ученик!</button>
+            <button class="next-button" onclick="finishAllTasks()" id="next-5">Завершить все задания</button>
+        </div>
+    </div>
+    
+    <div id="results" class="results">
+        <h3>Результаты проверки</h3>
+        <div class="score">Правильных ответов: <span id="correct-count" class="correct-answers">0</span> из <span id="total-count">0</span></div>
+        <div id="detailed-results"></div>
+    </div>
+
+    <script>
+        // Правильные ответы (все заглавными буквами)
+        const correctAnswers = {
+            1: ["FAMOUS", "COLOURFUL", "HOMELESS", "SERIOUSLY", "PAINTER", "IMPOSSIBLE"],
+            2: ["USUALLY", "INTERESTING", "ARTIST", "COMMUNICATION", "CREATIVE", "VARIOUS"],
+            3: ["RECENTLY", "TEACHER", "DIFFERENT", "DISAGREE", "FUNNY", "EDUCATION"],
+            4: ["SURPRISING", "SINGER", "POPULARITY", "FAMOUS", "REGULARLY", "IMPRESSIVE"],
+            5: ["SINGER", "FAMOUS", "DISAPPEAR", "SUCCESSFUL", "POPULARITY", "REGULARLY"]
+        };
+        
+        // Объяснения для правильных ответов
+        const explanations = {
+            1: [
+                "FAMOUS - прилагательное от 'fame' (известный)",
+                "COLOURFUL - прилагательное от 'colour' (цветной, красочный, британское написание)",
+                "HOMELESS - прилагательное от 'home' (бездомный)",
+                "SERIOUSLY - наречие от 'serious' (серьезно)",
+                "PAINTER - существительное от 'paint' (художник)",
+                "IMPOSSIBLE - прилагательное с отрицательной приставкой от 'possible' (невозможно)"
+            ],
+            2: [
+                "USUALLY - наречие от 'usual' (обычно)",
+                "INTERESTING - прилагательное от 'interest' (интересный)",
+                "ARTIST - существительное от 'art' (художник)",
+                "COMMUNICATION - существительное от 'communicate' (общение)",
+                "CREATIVE - прилагательное от 'create' (творческий)",
+                "VARIOUS - прилагательное от 'vary' (различный)"
+            ],
+            3: [
+                "RECENTLY - наречие от 'recent' (недавно)",
+                "TEACHER - существительное от 'teach' (учитель)",
+                "DIFFERENT - прилагательное от 'differ' (разный)",
+                "DISAGREE - глагол с отрицательной приставкой от 'agree' (не соглашаться)",
+                "FUNNY - прилагательное от 'fun' (забавный, смешной)",
+                "EDUCATION - существительное от 'educate' (образование)"
+            ],
+            4: [
+                "SURPRISING - прилагательное от 'surprise' (удивительный)",
+                "SINGER - существительное от 'sing' (певец)",
+                "POPULARITY - существительное от 'popular' (популярность)",
+                "FAMOUS - прилагательное от 'fame' (известный)",
+                "REGULARLY - наречие от 'regular' (регулярно)",
+                "IMPRESSIVE - прилагательное от 'impress' (впечатляющий)"
+            ],
+            5: [
+                "SINGER - существительное от 'sing' (певец)",
+                "FAMOUS - прилагательное от 'fame' (известный)",
+                "DISAPPEAR - глагол с отрицательной приставкой от 'appear' (исчезать)",
+                "SUCCESSFUL - прилагательное от 'success' (успешный)",
+                "POPULARITY - существительное от 'popular' (популярность)",
+                "REGULARLY - наречие от 'regular' (регулярно)"
+            ]
+        };
+        
+        // Статус выполнения заданий
+        const taskStatus = {
+            1: false,
+            2: false,
+            3: false,
+            4: false,
+            5: false
+        };
+        
+        // Показать выбранное задание
+        function showTask(taskNumber) {
+            // Проверка, можно ли перейти к этому заданию
+            if (taskNumber > 1 && !taskStatus[taskNumber - 1]) {
+                alert("Сначала выполните предыдущее задание без ошибок!");
+                return;
+            }
+            
+            // Скрыть все задания
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`task-${i}`).style.display = 'none';
+            }
+            
+            // Показать выбранное задание
+            document.getElementById(`task-${taskNumber}`).style.display = 'block';
+            
+            // Обновить активную кнопку навигации
+            document.querySelectorAll('.nav-button').forEach(button => {
+                button.classList.remove('active');
+                if (button.textContent.includes(taskNumber)) {
+                    button.classList.add('active');
+                }
+            });
+            
+            // Скрыть результаты
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        // Проверка задания
+        function checkTask(taskNumber) {
+            let correctCount = 0;
+            let totalCount = correctAnswers[taskNumber].length;
+            let allCorrect = true;
+            
+            // Проверить каждый ответ
+            for (let i = 1; i <= totalCount; i++) {
+                const inputId = `input-${taskNumber}-${i}`;
+                const feedbackId = `feedback-${taskNumber}-${i}`;
+                const userAnswer = document.getElementById(inputId).value.trim().toUpperCase();
+                const correctAnswer = correctAnswers[taskNumber][i-1];
+                
+                // Получить элемент обратной связи
+                const feedbackElement = document.getElementById(feedbackId);
+                
+                if (userAnswer === correctAnswer) {
+                    // Правильный ответ
+                    document.getElementById(inputId).style.borderColor = "#2ecc71";
+                    feedbackElement.textContent = `✓ Правильно! ${explanations[taskNumber][i-1]}`;
+                    feedbackElement.className = "feedback correct";
+                    feedbackElement.style.display = "block";
+                    correctCount++;
+                } else {
+                    // Неправильный ответ
+                    document.getElementById(inputId).style.borderColor = "#e74c3c";
+                    feedbackElement.textContent = `✗ Неправильно. Правильный ответ: ${correctAnswer}. ${explanations[taskNumber][i-1]}`;
+                    feedbackElement.className = "feedback incorrect";
+                    feedbackElement.style.display = "block";
+                    allCorrect = false;
+                }
+            }
+            
+            // Показать/скрыть кнопки в зависимости от результата
+            const checkButton = document.getElementById(`check-${taskNumber}`);
+            const restartButton = document.getElementById(`restart-${taskNumber}`);
+            const nextButton = document.getElementById(`next-${taskNumber}`);
+            
+            checkButton.style.display = "none";
+            
+            if (allCorrect) {
+                // Все ответы правильные
+                taskStatus[taskNumber] = true;
+                restartButton.style.display = "none";
+                nextButton.style.display = "inline-block";
+                
+                // Разблокировать следующее задание в навигации
+                if (taskNumber < 5) {
+                    const nextNavButton = document.getElementById(`nav-${taskNumber + 1}`);
+                    nextNavButton.classList.remove('locked');
+                }
+            } else {
+                // Есть ошибки
+                restartButton.style.display = "inline-block";
+                nextButton.style.display = "none";
+            }
+            
+            // Показать общие результаты
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('total-count').textContent = totalCount;
+            document.getElementById('results').style.display = "block";
+            
+            // Прокрутить к результатам
+            document.getElementById('results').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        // Перезапуск задания
+        function restartTask(taskNumber) {
+            // Очистить все поля ввода
+            for (let i = 1; i <= correctAnswers[taskNumber].length; i++) {
+                const inputId = `input-${taskNumber}-${i}`;
+                const feedbackId = `feedback-${taskNumber}-${i}`;
+                
+                document.getElementById(inputId).value = "";
+                document.getElementById(inputId).style.borderColor = "#bdc3c7";
+                document.getElementById(feedbackId).style.display = "none";
+            }
+            
+            // Показать кнопку проверки, скрыть остальные
+            document.getElementById(`check-${taskNumber}`).style.display = "inline-block";
+            document.getElementById(`restart-${taskNumber}`).style.display = "none";
+            document.getElementById(`next-${taskNumber}`).style.display = "none";
+            
+            // Скрыть результаты
+            document.getElementById('results').style.display = "none";
+        }
+        
+        // Завершение всех заданий
+        function finishAllTasks() {
+            // Проверить, все ли задания выполнены
+            let allCompleted = true;
+            for (let i = 1; i <= 5; i++) {
+                if (!taskStatus[i]) {
+                    allCompleted = false;
+                    break;
+                }
+            }
+            
+            if (allCompleted) {
+                alert("Поздравляем! Вы успешно выполнили все задания по словообразованию! 🎉");
+                
+                // Показать финальные результаты
+                let totalCorrect = 0;
+                let totalQuestions = 0;
+                
+                for (let i = 1; i <= 5; i++) {
+                    totalQuestions += correctAnswers[i].length;
+                }
+                
+                // Подсчитать правильные ответы (упрощенная версия)
+                document.getElementById('correct-count').textContent = totalQuestions;
+                document.getElementById('total-count').textContent = totalQuestions;
+                document.getElementById('detailed-results').innerHTML = 
+                    "<div class='correct-answers'>Вы выполнили все 5 заданий по словообразованию без ошибок! Отличный результат!</div>";
+                document.getElementById('results').style.display = "block";
+            } else {
+                alert("Выполните все задания без ошибок, чтобы завершить!");
+            }
+        }
+        
+        // Инициализация: показать первое задание
+        document.addEventListener('DOMContentLoaded', function() {
+            showTask(1);
+            
+            // Добавить обработчики для полей ввода (очистка цвета границы при фокусе)
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = "#9b59b6";
+                });
+                
+                // Автоматическая проверка при нажатии Enter
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const taskNumber = this.id.split('-')[1];
+                        checkTask(parseInt(taskNumber));
+                    }
+                });
+                
+                // Автоматическое преобразование в верхний регистр при вводе
+                input.addEventListener('input', function() {
+                    this.value = this.value.toUpperCase();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
